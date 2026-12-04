@@ -1,0 +1,250 @@
+
+{% extends "base.html" %}
+
+{% block title %}Book Appointment | ScheduleEase{% endblock %}
+
+{% block content %}
+
+<section class="form-page">
+
+    <div class="page-heading">
+
+        <span class="eyebrow">Schedule a visit</span>
+
+        <h1>Book an Appointment</h1>
+
+        <p>Complete the form below to request your appointment.</p>
+
+    </div>
+
+
+    <div class="booking-card">
+
+        {% if success %}
+            <div class="success-message" role="status">
+                {{ success }}
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <div class="error-message" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+
+        <form method="POST" action="{{ url_for('book') }}" class="booking-form">
+
+            <div class="form-section-title">
+
+                <span class="step-number">1</span>
+
+                <div>
+                    <h2>Your Information</h2>
+                    <p>How can we get in touch with you?</p>
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="name">
+                    Full Name <span class="required-mark">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-divider"></div>
+
+
+            <div class="form-section-title">
+
+                <span class="step-number">2</span>
+
+                <div>
+                    <h2>Appointment Details</h2>
+                    <p>Choose the service and time that work for you.</p>
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="service">
+                    Select a Service <span class="required-mark">*</span>
+                </label>
+
+                <select id="service" name="service" required>
+
+                    <option value="">Choose a service</option>
+
+                    <option value="General Appointment">
+                        General Appointment
+                    </option>
+
+                    <option value="Consultation">
+                        Consultation
+                    </option>
+
+                    <option value="Follow-Up">
+                        Follow-Up
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="date">
+                        Appointment Date <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Appointment Time <span class="required-mark">*</span>
+                    </label>
+
+                    <div class="time-select-group">
+
+                        <select name="hour" aria-label="Hour" required>
+
+                            <option value="">Hour</option>
+
+                            {% for hour in range(1, 13) %}
+                                <option value="{{ hour }}">{{ hour }}</option>
+                            {% endfor %}
+
+                        </select>
+
+
+                        <span class="time-colon">:</span>
+
+
+                        <select name="minute" aria-label="Minute" required>
+
+                            {% for minute in range(0, 60) %}
+                                <option value="{{ '%02d'|format(minute) }}">
+                                    {{ '%02d'|format(minute) }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+
+                        <select name="period" aria-label="AM or PM" required>
+
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="notes">
+                    Additional Notes
+                    <span class="optional-label">Optional</span>
+                </label>
+
+                <textarea
+                    id="notes"
+                    name="notes"
+                    rows="4"
+                    placeholder="Share any additional information..."
+                ></textarea>
+
+            </div>
+
+
+            <button type="submit" class="btn btn-full">
+                Submit Appointment <span aria-hidden="true">→</span>
+            </button>
+
+            <p class="form-footnote">
+                Fields marked with <span class="required-mark">*</span> are required.
+            </p>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

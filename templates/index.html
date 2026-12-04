@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | ScheduleEase{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="eyebrow">A simpler way to stay organized</span>
+
+        <h1>Make scheduling the easiest part of your day.</h1>
+
+        <p>
+            ScheduleEase helps you manage customer appointments,
+            keep your schedule organized, and spend more time focused on your business.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="{{ url_for('book') }}" class="btn btn-light">
+                Book an Appointment
+            </a>
+
+            <a href="{{ url_for('dashboard') }}" class="hero-secondary-link">
+                View Business Dashboard <span aria-hidden="true">→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-decoration" aria-hidden="true">
+
+        <div class="hero-calendar">
+
+            <div class="calendar-top">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="calendar-check">✓</div>
+
+            <strong>You're all set.</strong>
+
+            <small>Your schedule, organized.</small>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="section-heading">
+
+    <span class="eyebrow">Built for your workday</span>
+
+    <h2>Everything you need to stay on schedule</h2>
+
+    <p>Simple tools that make managing appointments easier.</p>
+
+</section>
+
+
+<section class="features">
+
+    <article class="feature-card">
+
+        <div class="feature-icon">01</div>
+
+        <h2>Easy Scheduling</h2>
+
+        <p>
+            Customers can request appointments through a straightforward online form.
+        </p>
+
+    </article>
+
+
+    <article class="feature-card">
+
+        <div class="feature-icon">02</div>
+
+        <h2>Business Dashboard</h2>
+
+        <p>
+            Review appointment details and manage your schedule from one place.
+        </p>
+
+    </article>
+
+
+    <article class="feature-card">
+
+        <div class="feature-icon">03</div>
+
+        <h2>Smart Business Tools</h2>
+
+        <p>
+            Use AI summaries and local weather updates to help plan your day.
+        </p>
+
+    </article>
+
+</section>
+
+
+<section class="bottom-cta">
+
+    <div>
+
+        <h2>Ready to get organized?</h2>
+
+        <p>Create an appointment request in just a few steps.</p>
+
+    </div>
+
+    <a href="{{ url_for('book') }}" class="btn">
+        Get Started
+    </a>
+
+</section>
+
+{% endblock %}

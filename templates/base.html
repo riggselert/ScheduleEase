@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7fb">
+
+    <title>{% block title %}ScheduleEase{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <nav class="navbar">
+
+            <a class="logo" href="{{ url_for('home') }}" aria-label="ScheduleEase home">
+                <span class="logo-mark">S</span>
+                <span>ScheduleEase</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="{{ url_for('home') }}"
+                   class="{% if request.path == '/' %}active{% endif %}">
+                    Home
+                </a>
+
+                <a href="{{ url_for('book') }}"
+                   class="{% if request.path == '/book' %}active{% endif %}">
+                    Book Appointment
+                </a>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="{% if request.path.startswith('/dashboard') or request.path.startswith('/edit') %}active{% endif %}">
+                    Business Dashboard
+                </a>
+
+            </div>
+
+            <div class="weather-nav" aria-label="Current weather in Auburn, Alabama">
+
+                {% if weather %}
+
+                    <img
+                        src="{{ weather.icon_url }}"
+                        alt="{{ weather.description }}"
+                        class="weather-icon"
+                    >
+
+                    <div class="weather-nav-info">
+                        <strong>{{ weather.temperature }}°F</strong>
+                        <span>{{ weather.description }}</span>
+                        <small>Auburn, AL</small>
+                    </div>
+
+                {% else %}
+
+                    <div class="weather-nav-info">
+                        <strong>Weather Unavailable</strong>
+                        <small>Auburn, AL</small>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <main class="container">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <p>
+            <strong>ScheduleEase</strong> &copy; 2026
+        </p>
+
+        <span>Simplifying business scheduling</span>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,230 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Appointment | ScheduleEase{% endblock %}
+
+{% block content %}
+
+<section class="form-page">
+
+    <div class="page-heading">
+
+        <span class="eyebrow">Appointment management</span>
+
+        <h1>Edit Appointment</h1>
+
+        <p>Update the customer's appointment information below.</p>
+
+    </div>
+
+
+    <div class="booking-card">
+
+        {% if error %}
+            <div class="error-message" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+
+        <form method="POST" class="booking-form">
+
+            <div class="form-group">
+
+                <label for="name">
+                    Full Name <span class="required-mark">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{ appointment.name }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ appointment.email }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value="{{ appointment.phone }}"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="service">
+                    Select a Service <span class="required-mark">*</span>
+                </label>
+
+                <select id="service" name="service" required>
+
+                    {% for service in ["General Appointment", "Consultation", "Follow-Up", "Other"] %}
+
+                        <option
+                            value="{{ service }}"
+                            {% if appointment.service == service %}selected{% endif %}
+                        >
+                            {{ service }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="date">
+                        Appointment Date <span class="required-mark">*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        value="{{ appointment.date }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Appointment Time <span class="required-mark">*</span>
+                    </label>
+
+                    <div class="time-select-group">
+
+                        <select name="hour" aria-label="Hour" required>
+
+                            {% for hour in range(1, 13) %}
+
+                                <option
+                                    value="{{ hour }}"
+                                    {% if time_parts.hour == hour|string %}selected{% endif %}
+                                >
+                                    {{ hour }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+
+                        <span class="time-colon">:</span>
+
+
+                        <select name="minute" aria-label="Minute" required>
+
+                            {% for minute in range(0, 60) %}
+
+                                <option
+                                    value="{{ '%02d'|format(minute) }}"
+                                    {% if time_parts.minute == '%02d'|format(minute) %}selected{% endif %}
+                                >
+                                    {{ '%02d'|format(minute) }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+
+                        <select name="period" aria-label="AM or PM" required>
+
+                            <option
+                                value="AM"
+                                {% if time_parts.period == "AM" %}selected{% endif %}
+                            >
+                                AM
+                            </option>
+
+                            <option
+                                value="PM"
+                                {% if time_parts.period == "PM" %}selected{% endif %}
+                            >
+                                PM
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="notes">
+                    Additional Notes
+                    <span class="optional-label">Optional</span>
+                </label>
+
+                <textarea
+                    id="notes"
+                    name="notes"
+                    rows="4"
+                    placeholder="Any additional information..."
+                >{{ appointment.notes or "" }}</textarea>
+
+            </div>
+
+
+            <button type="submit" class="btn btn-full">
+                Save Changes <span aria-hidden="true">→</span>
+            </button>
+
+
+            <a href="{{ url_for('dashboard') }}" class="cancel-link">
+                Cancel and Return to Dashboard
+            </a>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
