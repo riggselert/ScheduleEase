@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Edit Appointment | ScheduleEase{% endblock %}
@@ -17,7 +16,6 @@
 
     </div>
 
-
     <div class="booking-card">
 
         {% if error %}
@@ -26,8 +24,9 @@
             </div>
         {% endif %}
 
-
-        <form method="POST" class="booking-form">
+        <form method="POST"
+              class="booking-form"
+              data-validate>
 
             <div class="form-group">
 
@@ -44,7 +43,6 @@
                 >
 
             </div>
-
 
             <div class="form-row">
 
@@ -64,7 +62,6 @@
 
                 </div>
 
-
                 <div class="form-group">
 
                     <label for="phone">
@@ -82,7 +79,6 @@
                 </div>
 
             </div>
-
 
             <div class="form-group">
 
@@ -107,7 +103,6 @@
 
             </div>
 
-
             <div class="form-row">
 
                 <div class="form-group">
@@ -126,7 +121,6 @@
 
                 </div>
 
-
                 <div class="form-group">
 
                     <label>
@@ -138,37 +132,30 @@
                         <select name="hour" aria-label="Hour" required>
 
                             {% for hour in range(1, 13) %}
-
                                 <option
                                     value="{{ hour }}"
                                     {% if time_parts.hour == hour|string %}selected{% endif %}
                                 >
                                     {{ hour }}
                                 </option>
-
                             {% endfor %}
 
                         </select>
 
-
                         <span class="time-colon">:</span>
-
 
                         <select name="minute" aria-label="Minute" required>
 
                             {% for minute in range(0, 60) %}
-
                                 <option
                                     value="{{ '%02d'|format(minute) }}"
                                     {% if time_parts.minute == '%02d'|format(minute) %}selected{% endif %}
                                 >
                                     {{ '%02d'|format(minute) }}
                                 </option>
-
                             {% endfor %}
 
                         </select>
-
 
                         <select name="period" aria-label="AM or PM" required>
 
@@ -194,7 +181,6 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="notes">
@@ -211,11 +197,9 @@
 
             </div>
 
-
             <button type="submit" class="btn btn-full">
                 Save Changes <span aria-hidden="true">→</span>
             </button>
-
 
             <a href="{{ url_for('dashboard') }}" class="cancel-link">
                 Cancel and Return to Dashboard

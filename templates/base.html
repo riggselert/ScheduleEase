@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,7 +15,6 @@
     <header class="site-header">
 
         <nav class="navbar">
-
             <a class="logo" href="{{ url_for('home') }}" aria-label="ScheduleEase home">
                 <span class="logo-mark">S</span>
                 <span>ScheduleEase</span>
@@ -28,7 +26,6 @@
                    class="{% if request.path == '/' %}active{% endif %}">
                     Home
                 </a>
-
                 <a href="{{ url_for('book') }}"
                    class="{% if request.path == '/book' %}active{% endif %}">
                     Book Appointment
@@ -50,7 +47,6 @@
                         alt="{{ weather.description }}"
                         class="weather-icon"
                     >
-
                     <div class="weather-nav-info">
                         <strong>{{ weather.temperature }}°F</strong>
                         <span>{{ weather.description }}</span>
@@ -65,20 +61,17 @@
                     </div>
 
                 {% endif %}
-
             </div>
 
         </nav>
 
     </header>
 
-
     <main class="container">
 
         {% block content %}{% endblock %}
 
     </main>
-
 
     <footer class="site-footer">
 
@@ -89,6 +82,8 @@
         <span>Simplifying business scheduling</span>
 
     </footer>
+
+    <script src="{{ url_for('static', filename='js/validation.js') }}" defer></script>
 
 </body>
 </html>

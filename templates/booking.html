@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Book Appointment | ScheduleEase{% endblock %}
@@ -17,9 +16,7 @@
 
     </div>
 
-
     <div class="booking-card">
-
         {% if success %}
             <div class="success-message" role="status">
                 {{ success }}
@@ -32,13 +29,14 @@
             </div>
         {% endif %}
 
-
-        <form method="POST" action="{{ url_for('book') }}" class="booking-form">
+        <form method="POST"
+              action="{{ url_for('book') }}"
+              class="booking-form"
+              data-validate>
 
             <div class="form-section-title">
 
                 <span class="step-number">1</span>
-
                 <div>
                     <h2>Your Information</h2>
                     <p>How can we get in touch with you?</p>
@@ -46,13 +44,11 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="name">
                     Full Name <span class="required-mark">*</span>
                 </label>
-
                 <input
                     type="text"
                     id="name"
@@ -64,7 +60,6 @@
 
             </div>
 
-
             <div class="form-row">
 
                 <div class="form-group">
@@ -72,7 +67,6 @@
                     <label for="email">
                         Email Address <span class="required-mark">*</span>
                     </label>
-
                     <input
                         type="email"
                         id="email"
@@ -84,13 +78,11 @@
 
                 </div>
 
-
                 <div class="form-group">
 
                     <label for="phone">
                         Phone Number <span class="required-mark">*</span>
                     </label>
-
                     <input
                         type="tel"
                         id="phone"
@@ -104,21 +96,17 @@
 
             </div>
 
-
             <div class="form-divider"></div>
-
 
             <div class="form-section-title">
 
                 <span class="step-number">2</span>
-
                 <div>
                     <h2>Appointment Details</h2>
                     <p>Choose the service and time that work for you.</p>
                 </div>
 
             </div>
-
 
             <div class="form-group">
 
@@ -129,7 +117,6 @@
                 <select id="service" name="service" required>
 
                     <option value="">Choose a service</option>
-
                     <option value="General Appointment">
                         General Appointment
                     </option>
@@ -147,9 +134,7 @@
                     </option>
 
                 </select>
-
             </div>
-
 
             <div class="form-row">
 
@@ -168,9 +153,7 @@
 
                 </div>
 
-
                 <div class="form-group">
-
                     <label>
                         Appointment Time <span class="required-mark">*</span>
                     </label>
@@ -184,12 +167,9 @@
                             {% for hour in range(1, 13) %}
                                 <option value="{{ hour }}">{{ hour }}</option>
                             {% endfor %}
-
                         </select>
 
-
                         <span class="time-colon">:</span>
-
 
                         <select name="minute" aria-label="Minute" required>
 
@@ -200,7 +180,6 @@
                             {% endfor %}
 
                         </select>
-
 
                         <select name="period" aria-label="AM or PM" required>
 
@@ -215,14 +194,12 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="notes">
                     Additional Notes
                     <span class="optional-label">Optional</span>
                 </label>
-
                 <textarea
                     id="notes"
                     name="notes"
@@ -232,11 +209,9 @@
 
             </div>
 
-
             <button type="submit" class="btn btn-full">
                 Submit Appointment <span aria-hidden="true">→</span>
             </button>
-
             <p class="form-footnote">
                 Fields marked with <span class="required-mark">*</span> are required.
             </p>
